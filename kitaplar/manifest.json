@@ -1,0 +1,30 @@
+{
+ "pdf-renderer.mjs": {
+  "bytes": 491666,
+  "sha256": "0d29c4871eff0b72f3896825f2673ddf7dfbccf815a7095a5d14f5aa68fab0e5"
+ },
+ "pdf-worker.mjs": {
+  "bytes": 1298206,
+  "sha256": "7fc442c268d107d656755252cf38c422a88e825b7f0caaac6a5f58364dff4179"
+ },
+ "rituals.pdf": {
+  "bytes": 381572,
+  "sha256": "270e12524f18aa03a8c9530213900ad7c0cd674d2bce5324b9187f1ab53b6012"
+ },
+ "spells.pdf": {
+  "bytes": 844192,
+  "sha256": "c84ce7c92ea796b5bf8c50a95ec0455819f2c1eacb457bd8af93b811f4769120"
+ },
+ "ces.pdf": {
+  "bytes": 238661,
+  "sha256": "1736ee00844725e905efe516cff489854c10c66744eafaed94416bbe41a41e79"
+ },
+ "merit.pdf": {
+  "bytes": 454947,
+  "sha256": "7613df54e46e520416e4c6aa170e5d83ecfdabea4b04147d722241b729348629"
+ },
+ "system.pdf": {
+  "bytes": 347785,
+  "sha256": "ab87ff2ec2fe8f26a3ad5303afb0eff7a9823dfa518f4f5fd15199e210219f9d"
+ }
+}
