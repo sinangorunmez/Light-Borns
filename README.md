@@ -16,4 +16,4 @@ Adres: https://sinangorunmez.github.io/Light-Borns/
 
 ## Sürüm
 
-Kağıt V7.02 (SQL V6.84). Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.
+Kağıt V7.03 (SQL V6.84): savaş sesleri ve tahta görünümü. Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.

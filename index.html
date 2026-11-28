@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-LB-CODEMAP V7.02 · Ortak Masa Hızlandırma — Edit by owner and stable anchor, never by historical line number.
+LB-CODEMAP V7.03 · Ses ve Tahta Görünümü — Edit by owner and stable anchor, never by historical line number.
 
 DELIVERY: One standalone HTML, two ordered lexical IIFEs. Keep their execution order.
 SQL CONTRACT: V6.03 + V6.04 Quake/Prone + V6.06 Connection + V6.10 Player Area Escape + V6.11 Point Area + V6.12 AoO Controller + V6.13 NPC Area Crawl migrations. Apply V6.16 shared area damage after V6.13, then V6.17 Earth Spikes empty areas and V6.18 hidden NPC movement, then V6.19 board ambush preparation. V6.20–V6.21 are HTML-only; V6.22 requires the opening reveal/placement-lock SQL after V6.19. V6.23 is HTML-only. V6.24 requires Group Warning SQL after V6.22. V6.25 requires Profile Edit SQL after V6.24; gameplay JS and layout unchanged. Existing connection owners retained. V6.05: HTML-only pawn controls and profile equipment edit fix.
@@ -39,6 +39,7 @@ SQL contract unchanged (V6.81).
 V6.99 (Claude): needs SQL V6.82 for shared Fighter/Rogue CES (snapshot.ces82_protocol).
 CES99-B (end of script B): attack chips, CES entries, readiness. CES99-C (end of script C):
 LBSharedCombat.ces82 bridge, GM cards, "Savunma zarı at". Without V6.82 both sections stay idle.
+V7.03 (Claude): SFX section (Web Audio, no files; sfxScan on groupedFeed; prefs lb.sfx.v1). HXV section (board look layer after hxuPaint: scene texture, thin/hideable hexes, portrait tokens + HP ring, path/range lines; prefs lb.hxv.v1). HEX rules unchanged. Same SQL V6.84.
 V7.02 (Claude): speed only, works with SQL V6.83 or V6.84 (V6.84 trims snapshot events). PERF-HX8 (hx8Root/hx8Counter linear), PERF-ROOMS (lb63_rooms read no longer blocks reload), BERSERK-TEXT are V7.02.
 V7.01 (Claude): UI only, same SQL V6.83. CES-CHECK, CES-UI, CES-USED, AS98-MUHUR, HX-RANGE-TEXT (hxRangeHuman), CES83-PRESSURE, CES83-LIVE are V7.01.
 V7.00 (Claude): needs SQL V6.83 for shared Mage Elemental Brand / Wake (snapshot.ces83_protocol).
@@ -84,7 +85,7 @@ General restructuring is incremental: one owner, parity evidence, then the next.
   <meta charset="utf-8">
 <!-- V6.44: 137 Spells V5.3 lobby casts. Requires V6.44 SQL over V6.42. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Light Borns V7.02 · Ortak Masa Hızlandırma</title>
+<title>Light Borns V7.03 · Ses ve Tahta Görünümü</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314181d'/%3E%3Cpath d='M32 6 14 34h12l-3 24 27-33H36l4-19z' fill='%23c5a36b'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--bg:#10151a;--panel:#1b2228;--panel2:#222b31;--line:#3a4549;--text:#eee8d9;--muted:#b7b9ad;--gold:#d4af74;--gold2:#8f6b3a;--red:#d68177;--green:#90bc9b;--focus:#eed0a0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -3645,6 +3646,34 @@ body.lb-combat-ui #combat #ux-live-host .ux-live-body>.ux-live-status{align-self
 #hex-surface .hx-budget-locked { column-gap: 5px; }
 #hex-surface .hx-budget-locked span { white-space: nowrap; }
 #shared-npc-combat .npc-approach { margin: 0 0 8px; font-size: .88rem; color: var(--muted); }
+/* SFX · V7.03 (Claude): zar paneli başlığında ses düğmesi ve seviye */
+.sfx-ctl{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px}
+.sfx-ctl input[type=range]{width:72px;accent-color:var(--gold,#c9a24a)}
+.sfx-ctl input:disabled{opacity:.4}
+/* HXV · V7.03 (Claude): tahta görünüm katmanı; kurallar değişmez */
+#hex-surface .hxv-layer{pointer-events:none}
+#hex-surface .hxv-edge{fill:none;stroke:rgba(0,0,0,.55);stroke-width:3}
+#hex-surface.hxv-on .hx-cell.hxv-plain>polygon{fill-opacity:.14;stroke-opacity:.42;stroke-width:.8}
+#hex-surface.hxv-on .hx-cell.hxv-plain:is(:hover,:focus)>polygon{fill-opacity:.3;stroke-opacity:1}
+#hex-surface.hxv-grid-off .hx-cell.hxv-plain>polygon{fill-opacity:0;stroke-opacity:0}
+#hex-surface.hxv-grid-off .hx-cell.hxv-plain:is(:hover,:focus)>polygon{fill-opacity:.22;stroke-opacity:.8}
+#hex-surface.hxv-on .hx-token>circle{fill:#1c2423}
+#hex-surface.hxv-on .hx-token>text{fill:#f4efe0;font-weight:700}
+#hex-surface .hxv-ring{fill:none;stroke-width:2.4}
+#hex-surface .hx-pc .hxv-ring{stroke:#5ccfbd}
+#hex-surface .hx-npc .hxv-ring{stroke:#e2625a}
+#hex-surface .hxv-hp{fill:none;stroke:#72d97d;stroke-width:2.4;stroke-linecap:round}
+#hex-surface .hxv-hp.mid{stroke:#e7c357}#hex-surface .hxv-hp.low{stroke:#ea5448}
+#hex-surface .hxv-rings circle.hxv-ring{r:14.5}
+#hex-surface .hxv-path polyline{fill:none;stroke:#f5e7b2;stroke-width:2.4;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round}
+#hex-surface .hxv-path circle{fill:#f5e7b2}
+#hex-surface .hxv-range line{stroke:#ffa486;stroke-width:2;stroke-dasharray:3 4}
+#hex-surface .hxv-range text{fill:#ffe1d6;font-size:11px;font-weight:700;paint-order:stroke;stroke:#10181a;stroke-width:3}
+#hex-surface .hxv-tools{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12px}
+#hex-surface .hxv-tools label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;font-weight:600}
+#hex-surface .hxv-tools select{width:auto;min-height:28px;height:28px;padding:2px 8px;font-size:12px}
+#hex-surface.hxv-on .hx-cell:not(.hxv-plain)>polygon{fill-opacity:.6}
+#hex-surface .hxv-tools [aria-pressed=false]{opacity:.6}
 </style>
 </head>
 <body>
@@ -16738,6 +16767,128 @@ function ces83LiveNotice(e){const d=e.data||{},a=d.attack||{},ts=d.targets||[],e
   sourceKey:`shared-live:${e.id}:${e.version||0}:ces83-staff`};}
 const ces83LiveBase=sharedLiveNoticeFromSnapshot;
 sharedLiveNoticeFromSnapshot=function(){const notice=ces83LiveBase.apply(this,arguments),e=ces83Live();if(!e)return notice;const id=Number(String(notice?.sourceKey||'').match(/^shared-live:(\d+)/)?.[1]||0);return e.id>id?ces83LiveNotice(e):notice;};
+
+// LB-SECTION SFX · V7.03 (Claude): savaş sesleri.
+// Sesler dosya değil, tarayıcıda Web Audio ile üretilir (lisans/indirme yok, özgün).
+// Ortak masada her kağıt, snapshot'a yeni gelen olaydan sesi kendisi çalar; böylece herkes aynı anda duyar.
+// Ayar oyuncu başına (localStorage 'lb.sfx.v1'): açık/kapalı + seviye. Zar panelinin başlığındaki 🔊 düğmesi.
+// Eşleme: zar atılan olay (kind 'check') → zar sesi; sonuç olayı → isabet / kritik / ıska / block / parry;
+// element (Fire, Ice/Cold, Lightning, Air, Earth, Light/Radiant, Dark/Necrotic) → ek element sesi.
+const SFX_KEY='lb.sfx.v1';
+let sfxCtx=null,sfxSeen=null;
+function sfxPrefs(){try{const p=JSON.parse(localStorage.getItem(SFX_KEY)||'{}');return {on:p.on!==false,vol:Number.isFinite(p.vol)?Math.min(1,Math.max(0,p.vol)):.6};}catch{return {on:true,vol:.6};}}
+function sfxSave(p){try{localStorage.setItem(SFX_KEY,JSON.stringify(p));}catch{}}
+function sfxAudio(){if(!sfxCtx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{sfxCtx=new A();}catch{return null;}}if(sfxCtx.state==='suspended')sfxCtx.resume().catch(()=>{});return sfxCtx;}
+// Tarayıcılar sesi ilk kullanıcı dokunuşundan sonra açar.
+document.addEventListener('pointerdown',()=>{if(sfxPrefs().on)sfxAudio();},{capture:true,passive:true});
+function sfxOut(a,gain){const g=a.createGain();g.gain.value=gain*sfxPrefs().vol;g.connect(a.destination);return g;}
+function sfxNoise(a,dur){const n=Math.max(1,Math.floor(a.sampleRate*dur)),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=buf;return s;}
+function sfxEnv(a,node,t,attack,decay,peak=1){const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+attack);g.gain.exponentialRampToValueAtTime(0.0001,t+attack+decay);node.connect(g);return g;}
+function sfxTone(a,out,t,{type='sine',f=440,f2=null,attack=.005,decay=.3,peak=.5}={}){const o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+attack+decay);sfxEnv(a,o,t,attack,decay,peak).connect(out);o.start(t);o.stop(t+attack+decay+.05);}
+function sfxBurst(a,out,t,{dur=.12,type='lowpass',f=1200,f2=null,q=.8,attack=.003,peak=.6}={}){const s=sfxNoise(a,dur+.05),fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;s.connect(fl);sfxEnv(a,fl,t,attack,dur,peak).connect(out);s.start(t);s.stop(t+dur+.06);}
+const SFX={
+ dice(a,o,t){let x=t;for(let i=0;i<7;i++){sfxBurst(a,o,x,{dur:.035,type:'bandpass',f:1800+Math.random()*2200,q:3,peak:.5});x+=.035+Math.random()*.06;}},
+ hit(a,o,t){sfxTone(a,o,t,{f:140,f2:45,decay:.18,peak:.9});sfxBurst(a,o,t,{dur:.09,f:900,peak:.5});},
+ crit(a,o,t){SFX.hit(a,o,t);[660,880,1320].forEach((f,i)=>sfxTone(a,o,t+.08+i*.07,{type:'triangle',f,decay:.35,peak:.25}));},
+ miss(a,o,t){sfxBurst(a,o,t,{dur:.32,type:'bandpass',f:350,f2:2200,q:1.2,attack:.06,peak:.45});},
+ block(a,o,t){sfxBurst(a,o,t,{dur:.14,f:380,peak:.8});sfxTone(a,o,t,{type:'square',f:95,f2:60,decay:.1,peak:.25});},
+ parry(a,o,t){[523,1187,1803,2650].forEach((f,i)=>sfxTone(a,o,t,{f,decay:.45-i*.06,peak:.22}));sfxBurst(a,o,t,{dur:.04,type:'highpass',f:3000,peak:.4});},
+ fire(a,o,t){sfxBurst(a,o,t,{dur:.55,f:300,f2:1800,attack:.08,peak:.55});for(let i=0;i<5;i++)sfxBurst(a,o,t+.05+Math.random()*.45,{dur:.025,type:'highpass',f:2500,peak:.3});},
+ ice(a,o,t){[2093,2637,3136].forEach((f,i)=>sfxTone(a,o,t+i*.05,{f,decay:.5,peak:.14}));sfxBurst(a,o,t,{dur:.25,type:'highpass',f:5000,peak:.25});},
+ lightning(a,o,t){for(let i=0;i<4;i++){sfxTone(a,o,t+i*.045,{type:'sawtooth',f:900+Math.random()*900,f2:120,decay:.06,peak:.25});sfxBurst(a,o,t+i*.045,{dur:.05,type:'highpass',f:1500,peak:.5});}},
+ air(a,o,t){sfxBurst(a,o,t,{dur:.6,type:'bandpass',f:600,f2:1600,q:.7,attack:.15,peak:.4});},
+ earth(a,o,t){sfxBurst(a,o,t,{dur:.5,f:160,f2:70,attack:.02,peak:.9});sfxTone(a,o,t,{f:70,f2:40,decay:.4,peak:.5});},
+ light(a,o,t){[784,988,1175,1568].forEach((f,i)=>sfxTone(a,o,t+i*.04,{type:'triangle',f,decay:.6,peak:.15}));},
+ dark(a,o,t){[55,58.3,110].forEach(f=>sfxTone(a,o,t,{type:'sawtooth',f,attack:.08,decay:.55,peak:.12}));},
+};
+function sfxElement(text){const s=String(text||'').toLowerCase();
+ return /fire|ateş|hellfire|kindle|flame|burn/.test(s)?'fire':/\bice\b|cold|frost|buz|soğuk/.test(s)?'ice':/lightning|thunder|şimşek|yıldırım|storm/.test(s)?'lightning':/earth|stone|toprak|spike/.test(s)?'earth':/\bair\b|wind|rüzgar|gust/.test(s)?'air':/radiant|light|ışık|holy/.test(s)?'light':/necrotic|dark|shadow|karanlık|void/.test(s)?'dark':'';}
+function sfxPlay(list){const p=sfxPrefs();if(!p.on||!list.length||document.hidden)return;if(Array.isArray(window.__lbSfxLog))window.__lbSfxLog.push(list.join('+'));// test kaydı
+ const a=sfxAudio();if(!a||a.state!=='running')return;const o=sfxOut(a,.9);let t=a.currentTime+.02;
+ for(const n of list.slice(0,3)){if(SFX[n]){SFX[n](a,o,t);t+=n==='dice'?.45:.12;}}}
+// Bir olaydan hangi sesler çıkar (zar, sonuç, element). Bilinmeyen tür sessiz kalır.
+function sfxForEvent(e,fresh=true){const d=e?.data||{},ty=d.type||'',out=[];
+ const res=/resolution$/.test(ty)||ty==='ces83-staff'&&e.status!=='pending';
+ if(fresh&&e.kind==='check'&&!res)out.push('dice');
+ if(ty==='weapon-resolution'||ty==='npc-resolution'){const sk=String(d.defense_skill||d.defense?.skill||'').toLowerCase();
+  if(d.hit)out.push(Number(d.multiplier)>=2?'crit':'hit');else out.push(sk==='parry'?'parry':sk==='block'?'block':'miss');
+  const el=sfxElement(d.damage_type);if(d.hit&&el)out.push(el);}
+ else if(ty==='spell-resolution'){const el=sfxElement(d.damage_type);out.push(Number(d.damage)>0?(el||'hit'):'block');}
+ else if(ty==='ces83-staff'&&e.status!=='pending'){const hit=(d.targets||[]).some(x=>x.hit);out.push(sfxElement(d.element)||'hit');if(!hit)out.push('miss');}
+ else if(ty==='spell-cast'){const el=sfxElement(JSON.stringify(d.spell||d.source||''));if(el)out.push(el);}
+ return out;}
+// Yeni / değişen olayları bul. İlk okumada hepsi "görüldü" sayılır; eski olaylar ses çıkarmaz.
+function sfxScan(){const ev=snapshot?.events;if(!Array.isArray(ev))return;const key=e=>e.id+':'+(e.version||0)+':'+e.status;
+ if(!sfxSeen||sfxSeen.room!==room?.id){sfxSeen={room:room?.id,keys:new Set(ev.map(key)),ids:new Set(ev.map(e=>e.id))};return;}
+ const now=Date.now(),list=[];for(const e of ev){const k=key(e);if(sfxSeen.keys.has(k))continue;sfxSeen.keys.add(k);const fresh=!sfxSeen.ids.has(e.id);sfxSeen.ids.add(e.id);
+  const age=now-Date.parse(e.created_at||0);if(Number.isFinite(age)&&age>120000&&(e.version||1)<=1)continue;list.push(...sfxForEvent(e,fresh));}
+ sfxPlay([...new Set(list)]);}
+const sfxFeedBase=groupedFeed;groupedFeed=function(){const out=sfxFeedBase.apply(this,arguments);try{sfxScan();}catch(err){console.warn('sfx',err);}return out;};
+// Zar paneli başlığında ses düğmesi + seviye; yerel zar düğmesi de ses çıkarır.
+function sfxControls(){const close=$('dice-close');if(!close||$('sfx-toggle'))return;const p=sfxPrefs();
+ close.insertAdjacentHTML('beforebegin',`<span class="sfx-ctl"><button id="sfx-toggle" type="button" class="mini quiet" aria-pressed="${p.on}" title="Sesler">${p.on?'🔊':'🔇'}</button><input id="sfx-volume" type="range" min="0" max="100" step="5" value="${Math.round(p.vol*100)}" aria-label="Ses seviyesi" ${p.on?'':'disabled'}></span>`);
+ $('sfx-toggle').addEventListener('click',()=>{const q=sfxPrefs();q.on=!q.on;sfxSave(q);$('sfx-toggle').textContent=q.on?'🔊':'🔇';$('sfx-toggle').setAttribute('aria-pressed',q.on);$('sfx-volume').disabled=!q.on;if(q.on){sfxAudio();sfxPlay(['dice']);}});
+ $('sfx-volume').addEventListener('change',e=>{const q=sfxPrefs();q.vol=Number(e.target.value)/100;sfxSave(q);sfxPlay(['hit']);});
+ $('dice-roll')?.addEventListener('click',()=>sfxPlay(['dice']));}
+sfxControls();
+window.LBSfx={play:sfxPlay,names:Object.keys(SFX)};
+
+// LB-SECTION HXV · V7.03 (Claude): savaş tahtası görünümü. HEX mantığı, kurallar ve tıklama yolları DEĞİŞMEZ;
+// yalnız renderHex/hxuPaint sonrasında SVG'ye görsel katman eklenir.
+// - Zemin: sahne dokusu (Taş / Orman / Zindan / Kum / Kar / Sade). Doku tarayıcıda bir kez üretilir (dosya yok).
+// - Altıgenler: ince ve yarı saydam; "Altıgen" düğmesiyle gizlenebilir (hareket/alan/hedef vurguları her zaman görünür).
+// - Piyonlar: yuvarlak portre; PC/NPC renk halkası, HP halkası (görülebiliyorsa), baş harfler.
+// - Hareket yolu çizgisi (seçili rota) ve menzil çizgisi (seçili piyon → seçili hedef, metre etiketi).
+// Ayar oyuncu başına: localStorage 'lb.hxv.v1' = {scene, grid}.
+const HXV_KEY='lb.hxv.v1',HXV_SCENES={tas:'Taş zemin',orman:'Orman',zindan:'Zindan',kum:'Kum',kar:'Kar',sade:'Sade'};
+const hxvTextures=new Map();
+function hxvPrefs(){try{const p=JSON.parse(localStorage.getItem(HXV_KEY)||'{}');return {scene:HXV_SCENES[p.scene]?p.scene:'tas',grid:p.grid!==false};}catch{return {scene:'tas',grid:true};}}
+function hxvSave(p){try{localStorage.setItem(HXV_KEY,JSON.stringify(p));}catch{}}
+// Sahne dokusu: değer gürültüsü (birkaç oktav) + sahneye özgü renk ve desen. 512 px, bir kez üretilip saklanır.
+function hxvTexture(scene){if(hxvTextures.has(scene))return hxvTextures.get(scene);const N=512,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');if(!g)return '';
+ let seed=[...scene].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ const grid=s=>{const a=[];for(let i=0;i<=s;i++){a.push([]);for(let j=0;j<=s;j++)a[i].push(rnd());}for(let i=0;i<=s;i++){a[i][s]=a[i][0];a[s][i]=a[0][i];}return a;};
+ const oct=[grid(4),grid(8),grid(16),grid(32),grid(64)],noise=(x,y)=>{let v=0,w=.5,t=0;for(const a of oct){const s=a.length-1,fx=x*s,fy=y*s,i=Math.floor(fx),j=Math.floor(fy),u=fx-i,k=fy-j,sm=q=>q*q*(3-2*q),U=sm(u),K=sm(k);
+  v+=w*((a[i][j]*(1-U)+a[i+1][j]*U)*(1-K)+(a[i][j+1]*(1-U)+a[i+1][j+1]*U)*K);t+=w;w*=.55;}return v/t;};
+ const pal={tas:[[52,56,54],[96,99,94]],orman:[[34,52,30],[88,98,52]],zindan:[[30,32,38],[66,66,72]],kum:[[150,124,84],[205,180,130]],kar:[[176,190,204],[236,242,248]]}[scene]||[[37,51,49],[60,72,68]];
+ const img=g.createImageData(N,N),d=img.data;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=noise(x/N,y/N);
+  if(scene==='zindan'){const tx=x%64,ty=(y+(Math.floor(x/64)%2)*32)%64;if(tx<2||ty<2)v*=.45;}
+  if(scene==='tas'){const c=noise((x*3%N)/N,(y*3%N)/N);if(c>.66)v*=.78;}
+  if(scene==='orman'&&rnd()<.012)v=Math.min(1,v+.35);
+  const o=(y*N+x)*4;for(let c=0;c<3;c++)d[o+c]=pal[0][c]+(pal[1][c]-pal[0][c])*v;d[o+3]=255;}
+ g.putImageData(img,0,0);const url=cv.toDataURL('image/jpeg',.82);hxvTextures.set(scene,url);return url;}
+function hxvTokenAt(b,q,r){const board=b?.hex_board;if(!board)return null;return hxActors(b).find(t=>{const p=board.positions?.[t.id];return p&&p.q===q&&p.r===r;})||null;}
+function hxvDecorate(){const svg=hxSurface.querySelector('.hx-svg'),b=snapshot?.battle,board=b?.hex_board;if(!svg||!board)return;const p=hxvPrefs(),NS='http://www.w3.org/2000/svg';
+ hxSurface.classList.toggle('hxv-on',p.scene!=='sade');hxSurface.classList.toggle('hxv-grid-off',!p.grid);
+ svg.querySelectorAll('.hxv-layer').forEach(x=>x.remove());
+ for(const cell of svg.querySelectorAll('g.hx-cell'))cell.classList.toggle('hxv-plain',[...cell.classList].every(c=>c==='hx-cell'||c==='hxv-plain'));
+ // Zemin: tahtanın altıgen sınırına kırpılmış doku
+ if(p.scene!=='sade'){const R=board.radius,corners=[[R,-R],[R,0],[0,R],[-R,R],[-R,0],[0,-R]].map(([q,r])=>hxPoint({q,r})),k=(R+.62)/Math.max(1,R),pts=corners.map(c=>`${(c.x*k).toFixed(1)},${(c.y*k).toFixed(1)}`).join(' ');
+  const ext=Math.sqrt(3)*(R+1)*20+30,url=hxvTexture(p.scene),gl=document.createElementNS(NS,'g');gl.setAttribute('class','hxv-layer hxv-scene');gl.setAttribute('aria-hidden','true');
+  gl.innerHTML=`<defs><clipPath id="hxv-clip"><polygon points="${pts}"/></clipPath><pattern id="hxv-pat" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${url}" width="256" height="256" preserveAspectRatio="none"/></pattern></defs><rect x="${-ext}" y="${-ext}" width="${2*ext}" height="${2*ext}" fill="url(#hxv-pat)" clip-path="url(#hxv-clip)"/><polygon class="hxv-edge" points="${pts}"/>`;
+  svg.insertBefore(gl,svg.firstChild);}
+ // Piyon: HP halkası ve PC/NPC halkası
+ for(const tok of svg.querySelectorAll('.hx-token')){const cell=tok.closest('[data-hex-q]'),c=tok.querySelector('circle');if(!cell||!c)continue;const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');
+  const t=hxvTokenAt(b,Number(cell.dataset.hexQ),Number(cell.dataset.hexR)),hp=Number(t?.hp),max=Number(t?.max_hp),frac=Number.isFinite(hp)&&max>0&&!tok.classList.contains('hx-hidden')?Math.max(0,Math.min(1,hp/max)):null,L=2*Math.PI*16;
+  const gl=document.createElementNS(NS,'g');gl.setAttribute('class','hxv-layer hxv-rings');gl.setAttribute('aria-hidden','true');
+  gl.innerHTML=`<circle class="hxv-ring" cx="${x}" cy="${y}" r="16"/>${frac==null?'':`<circle class="hxv-hp ${frac<=.25?'low':frac<=.5?'mid':''}" cx="${x}" cy="${y}" r="16" stroke-dasharray="${(L*frac).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>`}`;
+  tok.insertBefore(gl,c);}
+ // Hareket yolu çizgisi
+ if(Array.isArray(hxRoute)&&hxRoute.length>1){const pts=hxRoute.map(c=>hxPoint(c)).map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '),gl=document.createElementNS(NS,'g');gl.setAttribute('class','hxv-layer hxv-path');gl.setAttribute('aria-hidden','true');
+  const end=hxPoint(hxRoute[hxRoute.length-1]);gl.innerHTML=`<polyline points="${pts}"/><circle cx="${end.x}" cy="${end.y}" r="4.5"/>`;svg.append(gl);}
+ // Menzil çizgisi: seçili piyondan seçili hedefe
+ const tgt=svg.querySelector('.hx-target-chosen[data-hex-q]'),from=svg.querySelector('.hx-selected[data-hex-q]');
+ if(tgt&&from&&tgt!==from){const a=hxPoint({q:+from.dataset.hexQ,r:+from.dataset.hexR}),z=hxPoint({q:+tgt.dataset.hexQ,r:+tgt.dataset.hexR}),dist=HexGeometry.distance?HexGeometry.distance({q:+from.dataset.hexQ,r:+from.dataset.hexR},{q:+tgt.dataset.hexQ,r:+tgt.dataset.hexR}):null;
+  const gl=document.createElementNS(NS,'g');gl.setAttribute('class','hxv-layer hxv-range');gl.setAttribute('aria-hidden','true');
+  gl.innerHTML=`<line x1="${a.x}" y1="${a.y}" x2="${z.x}" y2="${z.y}"/>${Number.isFinite(dist)?`<text x="${(a.x+z.x)/2}" y="${(a.y+z.y)/2-6}" text-anchor="middle">${dist} m</text>`:''}`;svg.append(gl);}
+ hxvTools();}
+// Tahta araç satırında küçük görünüm ayarı (zemin seçimi + altıgen aç/kapa).
+function hxvTools(){const tools=hxSurface.querySelector('.hx-tools');if(!tools||tools.querySelector('.hxv-tools'))return;const p=hxvPrefs();
+ tools.insertAdjacentHTML('beforeend',`<span class="hxv-tools"><label>Zemin<select data-hxv-scene>${Object.entries(HXV_SCENES).map(([k,v])=>`<option value="${k}" ${k===p.scene?'selected':''}>${v}</option>`).join('')}</select></label><button type="button" data-hxv-grid aria-pressed="${p.grid}" title="Altıgenleri göster / gizle">⬡ Altıgen</button></span>`);}
+hxSurface.addEventListener('change',e=>{if(!e.target.matches?.('[data-hxv-scene]'))return;const p=hxvPrefs();p.scene=e.target.value;hxvSave(p);hxvDecorate();});
+hxSurface.addEventListener('click',e=>{const b=e.target.closest?.('[data-hxv-grid]');if(!b)return;e.stopPropagation();const p=hxvPrefs();p.grid=!p.grid;hxvSave(p);b.setAttribute('aria-pressed',p.grid);hxvDecorate();},true);
+const hxvBasePaint=hxuPaint;hxuPaint=function(){const out=hxvBasePaint.apply(this,arguments);try{hxvDecorate();}catch(err){console.warn('hxv',err);}return out;};
 
 controls();
 combatPane();
