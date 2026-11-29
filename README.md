@@ -16,4 +16,4 @@ Adres: https://sinangorunmez.github.io/Light-Borns/
 
 ## Sürüm
 
-Kağıt V7.07 (SQL V6.88): AoE savunma akışı; Hellfire Orb, Seismic Pulse ve Wind Cone alanı herkes için otomatik çözülür. Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.
+Kağıt V7.10 (SQL V6.90): Tempest Leap, savaş içi Concentration yönetimi ve Wave of Magma lav alanı (açılışta ve her sıra başında, Concentration sürdükçe). Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.
