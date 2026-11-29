@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-LB-CODEMAP V7.22 · Kızıl Eşik — Edit by owner and stable anchor, never by historical line number.
+LB-CODEMAP V7.23 · CES Reaction — Edit by owner and stable anchor, never by historical line number.
 
 DELIVERY: One standalone HTML, two ordered lexical IIFEs. Keep their execution order.
 SQL CONTRACT: V6.03 + V6.04 Quake/Prone + V6.06 Connection + V6.10 Player Area Escape + V6.11 Point Area + V6.12 AoO Controller + V6.13 NPC Area Crawl migrations. Apply V6.16 shared area damage after V6.13, then V6.17 Earth Spikes empty areas and V6.18 hidden NPC movement, then V6.19 board ambush preparation. V6.20–V6.21 are HTML-only; V6.22 requires the opening reveal/placement-lock SQL after V6.19. V6.23 is HTML-only. V6.24 requires Group Warning SQL after V6.22. V6.25 requires Profile Edit SQL after V6.24; gameplay JS and layout unchanged. Existing connection owners retained. V6.05: HTML-only pawn controls and profile equipment edit fix.
@@ -39,7 +39,7 @@ SQL contract unchanged (V6.81).
 V6.99 (Claude): needs SQL V6.82 for shared Fighter/Rogue CES (snapshot.ces82_protocol).
 CES99-B (end of script B): attack chips, CES entries, readiness. CES99-C (end of script C):
 LBSharedCombat.ces82 bridge, GM cards, "Savunma zarı at". Without V6.82 both sections stay idle.
-V7.22 (Claude): KE-B/KE-B2/KE-C sections (Kızıl Eşik V2 Ancient Light/Ancient Shadow/Blood, 42 spells appended to SPELLS_V4/LOBBY_SPELLS_V53; GM-only per-character school grant, SQL V6.98; Blood HP cost/min HP). V7.21 (Claude): OP section (Overload Pulse 4 m around the caster, 2d6 Lightning, caster-selected targets incl. allies, enemies preselected, each own Endurance half, no DR, SQL V6.97). V7.20 (Claude): MS section (Arc Spark 12 m max 2 x 1d6, Chain Discharge 18 m max 3 x 2d8 Lightning on the Earth adapter with caster centre, SQL V6.96: caster-selected enemies, nearest preselected, each own Evade, no DR). V7.19 (Claude): TS section (Thunder Step on the Tempest Leap point adapter, SQL V6.95: landing <=9 m and empty, 3 m radius, caster-selected enemies (default all, max 8) 2d10 Lightning, Evade only, no DR; server lands caster once after MP ack). V7.18 (Claude): SFX718 section at script C end: school sounds for all 8 schools (illusion, runic new) and spell-shape sounds by spell name (chain, claw, heal, ward, boom, beam, touch, leap, zone, conjure, mind, fade, Lv9–10 rumble) via sfxForEvent wrapper for spell-cast. V7.17 (Claude): BL717 section at script C end: creature picker dialog (#lb717-dialog) opened by [data-lb717-for] buttons next to #shared-target-preset, #pc-preset and #ux-npc-preset; drives the existing select + add button, sequential ×N add. V7.16 (Claude): BZ716 section at script C end: Fighter Berserk visuals (board token aura/eyes/claws via hxuPaint wrapper, Initiative chip + turn badge via uxTop wrapper, own desk rage frame); window.LB716LocalBerserk in script B for local combat. V7.15 (Claude): LB715 section at script B end: combat spell browser (search · Büyü listesi · school, grid grouped by school like the Lobby dock) driving the existing #combat-spell change owner; window.LB715Tip short hover text for Lobby dock options and default Hamleler tile titles. V7.14 (Claude): SR693 section at script C end shows server Surround (event data.surround, SQL V6.93) on attack cards, live notices and a target-picker hint. V7.13 (Claude): shared restore runs on page load and on Savaş tab entry when this browser has a saved session plus a room/pending/resource-binding trace (purely local sheets stay offline). V7.12 (Claude): CF-B/CF-C sections (Call of Flames, SQL V6.92: centre <=120 m, 30 m, 0-8 selected enemies 10d10, everyone else incl. caster 3d10 Fire, Evade keeps damage, big-AoE stay/leave kept; Hellfire package fields damageByTarget/hf_damage; concentration like WM; each later own turn after sustain a board panel re-selects targets and sends flames-tick once). V7.11 (Claude): ZN-B/ZN-C sections (Call of the North centre <=18 m, 12 m, everyone 2d6 Cold + Endurance, failure = north_chill -4 physical d20 until next application; Blizzard centre <=24 m, 18 m, everyone 2d10 Cold, no defense, aim-penalty info; both follow the WM concentration/zone-tick path, SQL V6.91; open zones incl. Wave of Magma painted from battle.zones). V7.10 (Claude): WM-B/WM-C sections (Wave of Magma on the point-centred Earth adapter, SQL V6.90: centre <=18 m, 4.5 m radius, everyone incl. caster 2d12 Fire, Evade halves; opening opens a scene_v53 concentration in the resource record; each later own turn, after the concentration is sustained, wm-tick re-applies the zone once). V7.09 (Claude): CN section (Concentration: forced keep/end choice once per finished battle, lobby dock manages battle-opened concentration directly via close/hour/check/unconscious (clock expiry already automatic), Short Rest closes and Long Rest breaks concentration before the rest record; no SQL change). V7.08 (Claude): TL section (Tempest Leap on the point-centred Earth adapter, SQL V6.89: landing cell <=50 m and empty, 3 m radius, everyone except caster 3d10 Blunt, Evade only, success blocks; server lands the caster once after the MP ack). V7.07 (Claude): WC section (Wind Cone on the Earth adapter with cone shape, SQL V6.88: caster 6 m cone via hxConeHas, everyone except caster 2d8 Blunt, Block only, success half; no escape). V7.06 (Claude): SP section (Seismic Pulse on the Earth adapter, SQL V6.87: caster-centred 5 m, everyone grounded except caster 2d8 Blunt, Endurance half, stagger condition badge; no escape). V7.05 (Claude): HF section (Hellfire Orb on the point-centred Earth adapter, SQL V6.86: centre <=12 m, 9 m radius, chosen 1-8 enemies 3d10, everyone else in the area incl. caster 1d10 with PC defense/escape cards; per-child hf_damage). V7.04 (Claude): TFG (finish-turn glow + remaining-resource hover), KDE (edit-character guide + editing marker), AXZ section (AoE no-benefit stay/exit window skipped; empty GM cards hidden). DRA: GM damage forms prefill DR (PC equipped armor DUR-aware dr in live equipment, NPC card dr). DZB: every roll detail shows Bonus +N = Prof(+a) + Mastery(+b) + MOD(+c) (rollBonusLine/rollSourceSummary; legacy lobby lines derive MOD). V7.03 (Claude): SFX section (Web Audio, no files; sfxScan on groupedFeed; prefs lb.sfx.v1). HXV section (board look layer after hxuPaint: scene texture, thin/hideable hexes, portrait tokens + HP ring, path/range lines; prefs lb.hxv.v1). HEX rules unchanged. Same SQL V6.84.
+V7.23 (Claude): RX-B/RX-C sections (Reaction box: Uncanny Dodge, Iron Guard, Last Stander, Riposte, Opportune Stab, Interpose; SQL V6.99 rx699_command). V7.22 (Claude): KE-B/KE-B2/KE-C sections (Kızıl Eşik V2 Ancient Light/Ancient Shadow/Blood, 42 spells appended to SPELLS_V4/LOBBY_SPELLS_V53; GM-only per-character school grant, SQL V6.98; Blood HP cost/min HP). V7.21 (Claude): OP section (Overload Pulse 4 m around the caster, 2d6 Lightning, caster-selected targets incl. allies, enemies preselected, each own Endurance half, no DR, SQL V6.97). V7.20 (Claude): MS section (Arc Spark 12 m max 2 x 1d6, Chain Discharge 18 m max 3 x 2d8 Lightning on the Earth adapter with caster centre, SQL V6.96: caster-selected enemies, nearest preselected, each own Evade, no DR). V7.19 (Claude): TS section (Thunder Step on the Tempest Leap point adapter, SQL V6.95: landing <=9 m and empty, 3 m radius, caster-selected enemies (default all, max 8) 2d10 Lightning, Evade only, no DR; server lands caster once after MP ack). V7.18 (Claude): SFX718 section at script C end: school sounds for all 8 schools (illusion, runic new) and spell-shape sounds by spell name (chain, claw, heal, ward, boom, beam, touch, leap, zone, conjure, mind, fade, Lv9–10 rumble) via sfxForEvent wrapper for spell-cast. V7.17 (Claude): BL717 section at script C end: creature picker dialog (#lb717-dialog) opened by [data-lb717-for] buttons next to #shared-target-preset, #pc-preset and #ux-npc-preset; drives the existing select + add button, sequential ×N add. V7.16 (Claude): BZ716 section at script C end: Fighter Berserk visuals (board token aura/eyes/claws via hxuPaint wrapper, Initiative chip + turn badge via uxTop wrapper, own desk rage frame); window.LB716LocalBerserk in script B for local combat. V7.15 (Claude): LB715 section at script B end: combat spell browser (search · Büyü listesi · school, grid grouped by school like the Lobby dock) driving the existing #combat-spell change owner; window.LB715Tip short hover text for Lobby dock options and default Hamleler tile titles. V7.14 (Claude): SR693 section at script C end shows server Surround (event data.surround, SQL V6.93) on attack cards, live notices and a target-picker hint. V7.13 (Claude): shared restore runs on page load and on Savaş tab entry when this browser has a saved session plus a room/pending/resource-binding trace (purely local sheets stay offline). V7.12 (Claude): CF-B/CF-C sections (Call of Flames, SQL V6.92: centre <=120 m, 30 m, 0-8 selected enemies 10d10, everyone else incl. caster 3d10 Fire, Evade keeps damage, big-AoE stay/leave kept; Hellfire package fields damageByTarget/hf_damage; concentration like WM; each later own turn after sustain a board panel re-selects targets and sends flames-tick once). V7.11 (Claude): ZN-B/ZN-C sections (Call of the North centre <=18 m, 12 m, everyone 2d6 Cold + Endurance, failure = north_chill -4 physical d20 until next application; Blizzard centre <=24 m, 18 m, everyone 2d10 Cold, no defense, aim-penalty info; both follow the WM concentration/zone-tick path, SQL V6.91; open zones incl. Wave of Magma painted from battle.zones). V7.10 (Claude): WM-B/WM-C sections (Wave of Magma on the point-centred Earth adapter, SQL V6.90: centre <=18 m, 4.5 m radius, everyone incl. caster 2d12 Fire, Evade halves; opening opens a scene_v53 concentration in the resource record; each later own turn, after the concentration is sustained, wm-tick re-applies the zone once). V7.09 (Claude): CN section (Concentration: forced keep/end choice once per finished battle, lobby dock manages battle-opened concentration directly via close/hour/check/unconscious (clock expiry already automatic), Short Rest closes and Long Rest breaks concentration before the rest record; no SQL change). V7.08 (Claude): TL section (Tempest Leap on the point-centred Earth adapter, SQL V6.89: landing cell <=50 m and empty, 3 m radius, everyone except caster 3d10 Blunt, Evade only, success blocks; server lands the caster once after the MP ack). V7.07 (Claude): WC section (Wind Cone on the Earth adapter with cone shape, SQL V6.88: caster 6 m cone via hxConeHas, everyone except caster 2d8 Blunt, Block only, success half; no escape). V7.06 (Claude): SP section (Seismic Pulse on the Earth adapter, SQL V6.87: caster-centred 5 m, everyone grounded except caster 2d8 Blunt, Endurance half, stagger condition badge; no escape). V7.05 (Claude): HF section (Hellfire Orb on the point-centred Earth adapter, SQL V6.86: centre <=12 m, 9 m radius, chosen 1-8 enemies 3d10, everyone else in the area incl. caster 1d10 with PC defense/escape cards; per-child hf_damage). V7.04 (Claude): TFG (finish-turn glow + remaining-resource hover), KDE (edit-character guide + editing marker), AXZ section (AoE no-benefit stay/exit window skipped; empty GM cards hidden). DRA: GM damage forms prefill DR (PC equipped armor DUR-aware dr in live equipment, NPC card dr). DZB: every roll detail shows Bonus +N = Prof(+a) + Mastery(+b) + MOD(+c) (rollBonusLine/rollSourceSummary; legacy lobby lines derive MOD). V7.03 (Claude): SFX section (Web Audio, no files; sfxScan on groupedFeed; prefs lb.sfx.v1). HXV section (board look layer after hxuPaint: scene texture, thin/hideable hexes, portrait tokens + HP ring, path/range lines; prefs lb.hxv.v1). HEX rules unchanged. Same SQL V6.84.
 V7.02 (Claude): speed only, works with SQL V6.83 or V6.84 (V6.84 trims snapshot events). PERF-HX8 (hx8Root/hx8Counter linear), PERF-ROOMS (lb63_rooms read no longer blocks reload), BERSERK-TEXT are V7.02.
 V7.01 (Claude): UI only, same SQL V6.83. CES-CHECK, CES-UI, CES-USED, AS98-MUHUR, HX-RANGE-TEXT (hxRangeHuman), CES83-PRESSURE, CES83-LIVE are V7.01.
 V7.00 (Claude): needs SQL V6.83 for shared Mage Elemental Brand / Wake (snapshot.ces83_protocol).
@@ -85,7 +85,7 @@ General restructuring is incremental: one owner, parity evidence, then the next.
   <meta charset="utf-8">
 <!-- V6.44: 137 Spells V5.3 lobby casts. Requires V6.44 SQL over V6.42. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Light Borns V7.22 · Kızıl Eşik</title>
+<title>Light Borns V7.23 · CES Reaction</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314181d'/%3E%3Cpath d='M32 6 14 34h12l-3 24 27-33H36l4-19z' fill='%23c5a36b'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--bg:#10151a;--panel:#1b2228;--panel2:#222b31;--line:#3a4549;--text:#eee8d9;--muted:#b7b9ad;--gold:#d4af74;--gold2:#8f6b3a;--red:#d68177;--green:#90bc9b;--focus:#eed0a0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -11046,6 +11046,24 @@ window.LBSharedResources.connection.tabState=()=>b2HasLock&&!b2Stale?'own':b2Han
 // LB-SECTION BZ716-B · Yerel savaşta Berserk durumu (V7.16 · Claude). Ortak savaş durumunu script C sunucudan okur.
 window.LB716LocalBerserk=()=>{try{const p=c();return p.className==='Fighter'&&!!p.magicCombatActive&&combatCesOptions().some(f=>f.name==='Berserk'&&cesRemaining(f)<=0);}catch{return false;}};
 
+// LB-SECTION RX-B · V7.23 (Claude): Reaction CES'leri (SQL V6.99). Bağlı odada bu CES'ler menüden değil, tetiklendiğinde
+// Savaş ekranındaki "Reaction" kutusundan kullanılır; menü girişi bunu söyler. Sunucu kullanım kaydı hak sayısına yansır.
+// Last Stander açıkken ve ortak HP 1 iken Attack Action 5 saldırı verir.
+const RX_IDS={'Rogue:Uncanny Dodge':1,'Fighter:Iron Guard':1,'Fighter:Last Stander':1,'Fighter:Riposte':1,'Rogue:Opportune Stab':1,'Fighter:Interpose':1};
+const rxOldReadiness=combatReadiness;
+combatReadiness=function(x){
+ const rule=x?.kind==='ces'?cuRule(x.feature):null;
+ if(rule&&RX_IDS[rule.id]&&b2Bound(c())&&window.LBSharedCombat?.rx699?.live?.())return{state:'blocked',label:'Reaction',reason:'Tetiklendiğinde Savaş ekranındaki Reaction kutusunda düğme olarak çıkar; hak orada harcanır.',blocked:true};
+ return rxOldReadiness(x);
+};
+const rxOldRemaining=cesRemaining;
+cesRemaining=function(f){const r=rxOldRemaining(f);if(!Number.isFinite(r))return r;const x=ces99Ctx();if(!x||!x.b?.rx699)return r;const st=x.b.rx699.c?.[x.me.id]||{};
+ const used={'Rogue:Uncanny Dodge':!!st.uncanny_used,'Fighter:Last Stander':!!st.ls,'Fighter:Interpose':!!st.interpose_used,'Rogue:Opportune Stab':!!st.opportune_used,'Fighter:Riposte':(st.riposte_turns||[]).length>=2}[ces99Id(f)];
+ return used?0:r;};
+const rxOldLimit=cuLimit;
+cuLimit=function(p){const n=rxOldLimit(p);return p?.className==='Fighter'&&(whole(p.level)||0)>=20&&window.LBSharedCombat?.rx699?.lsActive?.()?Math.max(n,5):n;};
+window.LBSharedBridge.rxDropToZero=function(localId){const p=archive.characters.find(x=>x.id===localId);if(!p)return false;p.hpCurrent='0';save();render();return true;};
+
 })();
 </script>
 <script>
@@ -18036,6 +18054,89 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ke-grant
 const keRender=render;render=function(){const out=keRender.apply(this,arguments);try{
  if(snapshot?.ke_schools==='ke-grant-1'&&user){const aid=window.LBSharedBridge.activeId?.(),mine=snapshot.characters.find(ch=>!ch.archived&&ch.owner_id===user.id&&ch.local_id===aid);if(mine&&Array.isArray(mine.ke_schools))window.LBSharedBridge.setKeSchools(aid,mine.ke_schools);}
 }catch(e){console.warn('KE eşitleme',e);}return out;};
+
+// LB-SECTION RX-C · V7.23 (Claude): CES Reaction kutusu (SQL V6.99). Oyuncunun kendi karakteri için o an tetiklenen Reaction CES'leri:
+// HP düşmeden önce Uncanny Dodge / Iron Guard / Last Stander; başarılı savunmadan sonra Riposte; dostun isabetinden sonra Opportune Stab;
+// dosta gelen saldırıda savunmadan önce Interpose. Sunucu (rx699_command) her koşulu yeniden denetler; V6.98 sunucuda kutu hiç çıkmaz.
+document.head.insertAdjacentHTML('beforeend','<style>.rx699-box{border:1px solid #b88a2a;border-radius:10px;padding:8px 10px;margin:8px 0}.rx699-box h4{margin:0 0 6px;font-size:.95em}.rx699-opt+.rx699-opt{margin-top:8px;padding-top:8px;border-top:1px dashed #b88a2a55}.rx699-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rx699-opt .hint{margin:4px 0 0;font-size:.85em;opacity:.8}.rx699-weapon,.rx699-confirm{display:block;margin-top:4px;font-size:.9em}</style>');
+function rxLive(){return snapshot?.rx699==='rx-699-1'&&!!snapshot?.battle?.active}
+function rxCh(){try{return combatCharacter()||null}catch(e){return null}}
+function rxHex(a,b){if(!a||!b)return null;return Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r))}
+function rxEv(id){return(snapshot?.events||[]).find(e=>String(e.id)===String(id))||null}
+function rxKids(id,type){return(snapshot?.events||[]).filter(e=>String(e.parent_id)===String(id)&&(!type||e.data?.type===type))}
+function rxUsedFor(id){return(snapshot?.events||[]).some(e=>String(e.data?.rx699?.trigger_id)===String(id))}
+window.LBSharedCombat.rx699={live:()=>rxLive(),lsActive:()=>{const b=snapshot?.battle,ch=rxCh();return !!(rxLive()&&ch&&b?.rx699?.c?.[ch.id]?.ls?.state==='active'&&Number(b.players?.[ch.id]?.hp)===1)}};
+function rxOptions(){
+ const b=snapshot?.battle,ch=rxCh();if(!rxLive()||!ch||!b.players?.[ch.id])return[];
+ const info=ch.combat_info||{},cls=info.class_name,lv=Number(info.level)||0,part=b.players[ch.id],st=b.rx699?.c?.[ch.id]||{},rx=b.pc_reactions?.[ch.id],reactionOk=!rx||rx.status==='available',out=[];
+ const pos=b.hex_board?.positions||{},weapons=info.weapons||[];
+ // 1) HP düşmeden önce
+ const res=part.unacked?rxEv(part.unacked):null;
+ if(res?.data?.type==='npc-resolution'&&!res.data.cancelled&&Number(res.data.damage)>0){
+  const v=window.LBSharedBridge.damagePreview(res),root=rxEv(res.parent_id),d=res.data;
+  if(!v.applied){
+   if(!d.rx699_halve&&!d.rx699_ls){
+    if(cls==='Rogue'&&lv>=6&&root?.data?.type==='npc-attack'&&!root.data.hidden&&!st.uncanny_used&&reactionOk)out.push({key:'uncanny',label:'Uncanny Dodge · hasarı yarıya indir',title:`Reaction · ${d.damage} → ${Math.floor(d.damage/2)} hasar (DR sonrası). Savaşta bir kez; Long Rest (Lv12+ Short Rest) hakkı.`,action:'rx699-halve',payload:{event_id:res.id,ability:'uncanny_dodge'}});
+    const epoch=Number(part.turn_gate?.seq)||0;
+    if(cls==='Fighter'&&lv>=18&&Number(st.iron_epoch)!==epoch)out.push({key:'iron',label:'Iron Guard · hasarı yarıya indir',title:`Eylem harcamaz · ${d.damage} → ${Math.floor(d.damage/2)} hasar. Kendi turunun başında yenilenir.`,action:'rx699-halve',payload:{event_id:res.id,ability:'iron_guard'}});
+   }
+   if(cls==='Fighter'&&lv>=20&&!d.rx699_ls&&Number(d.hp_after)===0&&Number(d.hp_before)>0){
+    const ls=st.ls;
+    if(!ls)out.push({key:'ls',label:'Last Stander · 1 HP’de kal',title:'Long Rest başına 1: bu ölümcül darbede 1 HP’de kalırsın. Açıkken ve 1 HP’deyken Attack Action beş saldırı verir.',action:'rx699-last-stand',payload:{event_id:res.id}});
+    else if(ls.state==='active'&&Number(d.hp_before)<=1)out.push({key:'ls',label:`Last Stander · Endurance at (Adv, DC ${ls.dc_next||15})`,title:'Başarıda 1 HP’de kalırsın; başarısızlıkta 0 HP ve Last Stander biter.',action:'rx699-last-stand',payload:{event_id:res.id}});
+   }
+  }
+ }
+ const evs=snapshot?.events||[];
+ // 2) Riposte: son savunduğun yakın saldırı, aynı round
+ if(cls==='Fighter'&&lv>=11&&reactionOk&&!part.unacked&&(st.riposte_turns||[]).length<2&&!(st.riposte_turns||[]).includes(b.turn)){
+  const mine=evs.filter(e=>e.character_id===ch.id&&e.data?.type==='npc-attack'&&e.data?.battle_id===b.id),root=mine.length?mine.reduce((a,e)=>e.id>a.id?e:a):null;
+  const r=root&&root.status!=='pending'?rxKids(root.id,'npc-resolution')[0]:null,def=root?rxKids(root.id,'player-defense')[0]:null;
+  const counterOpen=root&&r?.data?.counter&&!rxKids(root.id,'free-counter-choice').length;
+  if(r&&!r.data.hit&&!r.data.cancelled&&!r.data.defense_declined&&!r.data.defense_override&&def&&['Block','Evade'].includes(def.data.skill)&&['Strike','Finesse'].includes(root.data.weapon?.skill)&&root.data.turn===b.turn&&!rxUsedFor(root.id)&&!counterOpen){
+   const ws=weapons.filter(w=>['Strike','Finesse'].includes(w.skill));if(ws.length)out.push({key:'riposte',label:'Riposte · karşı saldırı',title:'Reaction · başarılı savunmadan sonra saldırgana bir normal silah saldırısı. Savaşta 2, roundda 1.',action:'rx699-riposte',payload:{parent_id:root.id,mode:'normal',delta:0},weapons:ws,target:root.data.enemy_id});
+  }
+ }
+ // 3) Opportune Stab: müttefiğin bu sıradaki isabeti
+ if(cls==='Rogue'&&lv>=15&&reactionOk&&!part.unacked&&!st.opportune_used){
+  const ws=weapons.filter(w=>w.skill==='Finesse');
+  const hits=evs.filter(e=>e.data?.type==='weapon-attack'&&e.character_id!==ch.id&&e.status==='success'&&e.data?.battle_id===b.id&&e.data?.own_turn_seq===b.timeline?.seq&&!rxUsedFor(e.id)&&(b.targets||[]).some(t=>t.id===e.data.target_id&&t.hp>0));
+  const hit=hits.length?hits.reduce((a,e)=>e.id>a.id?e:a):null;
+  if(hit&&ws.length&&(!b.hex_board||rxHex(pos[ch.id],pos[hit.data.target_id])<=2))out.push({key:'opportune',label:'Opportune Stab · aynı hedefe Finesse',title:'Reaction · müttefiğin isabetinden sonra aynı hedefe tek Finesse saldırısı. Savaşta 1; tek başına Sneak hakkı açmaz.',action:'rx699-opportune',payload:{parent_id:hit.id,mode:'normal',delta:0},weapons:ws,target:hit.data.target_id});
+ }
+ // 4) Interpose: 3 m içindeki dosta gelen, savunması atılmamış saldırı
+ if(cls==='Fighter'&&lv>=2&&reactionOk&&!part.unacked&&!st.interpose_used&&Number(part.hp)>0){
+  const inc=evs.filter(e=>e.status==='pending'&&e.data?.type==='npc-attack'&&e.data?.battle_id===b.id&&e.character_id!==ch.id&&b.players?.[e.character_id]&&!e.data.opening&&e.data.crit!=='1'&&!rxKids(e.id).some(k=>['player-defense','player-defense-decline','spell-defense'].includes(k.data?.type))&&(!b.hex_board||rxHex(pos[ch.id],pos[e.character_id])<=3));
+  for(const e of inc)out.push({key:'interpose',label:`Interpose · ${e.data.defender_name||'dost'} yerine geç`,title:'Reaction · savunma atılmadan yer değiştirirsin; savunmayı sen atarsın, hasar sana gelir. AoO tetiklemez. Savaşta 1.',action:'rx699-interpose',payload:{parent_id:e.id},confirm:'Yer değişimi için geçilebilir yol var.'});
+ }
+ return out;
+}
+function rxTargetName(id){const b=snapshot?.battle,t=(b?.targets||[]).find(x=>x.id===id);return t?enemyDisplayName(t,b):'hedef'}
+function rxPaint(){
+ let box=$('rx699-box');const anchor=$('shared-incoming');
+ const opts=rxOptions();
+ if(!opts.length){if(box){box.hidden=true;box.innerHTML='';}return;}
+ if(!box){if(!anchor?.parentNode)return;box=document.createElement('section');box.id='rx699-box';box.className='rx699-box';anchor.parentNode.insertBefore(box,anchor.nextSibling);}
+ const sig=JSON.stringify(opts.map(o=>[o.key,o.payload]));if(box.dataset.sig===sig&&!box.hidden)return;box.dataset.sig=sig;box.hidden=false;
+ box.innerHTML=`<h4>⚡ Reaction</h4>`+opts.map((o,i)=>`<div class="rx699-opt" data-rx-index="${i}"><div class="rx699-row"><button type="button" class="primary mini" data-rx-run="${i}" title="${esc(o.title)}">${esc(o.label)}</button>${o.target?`<small>${esc(rxTargetName(o.target))}</small>`:''}</div>${o.weapons&&o.weapons.length>1?`<label class="rx699-weapon">Silah <select data-rx-weapon="${i}">${o.weapons.map(w=>`<option value="${esc(w.key)}">${esc(w.name||w.key)}</option>`).join('')}</select></label>`:''}${o.confirm?`<label class="rx699-confirm"><input type="checkbox" data-rx-confirm="${i}"> ${esc(o.confirm)}</label>`:''}<p class="hint">${esc(o.title)}</p></div>`).join('');
+ box._rxOpts=opts;
+}
+document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-rx-run]');if(!btn)return;const box=$('rx699-box'),o=box?._rxOpts?.[Number(btn.dataset.rxRun)];if(!o)return;e.preventDefault();
+ const extra={...o.payload};
+ if(o.weapons){extra.weapon_key=box.querySelector(`[data-rx-weapon="${btn.dataset.rxRun}"]`)?.value||o.weapons[0].key;if(!snapshot?.battle?.hex_board)extra.reach_confirmed=true;}
+ if(o.confirm){if(!box.querySelector(`[data-rx-confirm="${btn.dataset.rxRun}"]`)?.checked){error(new Error('Önce yer değişimi için geçilebilir yolu doğrula.'));return;}extra.path_confirmed=true;}
+ btn.disabled=true;
+ perform(async()=>{if(pending)throw new Error('Önce yanıtı belirsiz isteği tamamla.');const ch=await ensureSharedConfiguration();await command(o.action,{...battlePayload(),character_id:ch.id,revision:ch.revision,...extra});});
+},true);
+const rxIncoming=renderIncoming;renderIncoming=function(){const out=rxIncoming.apply(this,arguments);try{rxPaint();}catch(err){console.warn('Reaction kutusu',err);}return out;};
+const rxRender=render;render=function(){const out=rxRender.apply(this,arguments);try{rxPaint();rxLsWatch();}catch(err){console.warn('Reaction kutusu',err);}return out;};
+// Last Stander açıkken savaş biterse: 0 HP ve Death Saving Throw (CES V3.1).
+let rxLsSeen=null;
+function rxLsWatch(){const b=snapshot?.battle,ch=rxCh();
+ if(b?.active&&ch&&b.rx699?.c?.[ch.id]?.ls?.state==='active'&&Number(b.players?.[ch.id]?.hp)<=1){rxLsSeen={battle:b.id,local:ch.local_id,name:ch.name};return;}
+ if(rxLsSeen&&(!b?.active||b.id!==rxLsSeen.battle)){const seen=rxLsSeen;rxLsSeen=null;if(window.LBSharedBridge.rxDropToZero(seen.local))info(seen.name+' · Savaş Last Stander açıkken bitti: 0 HP. Normal Death Saving Throw sürecini başlat.');}
+ else if(rxLsSeen&&b?.active&&b.rx699?.c?.[ch?.id]?.ls?.state!=='active')rxLsSeen=null;
+}
 
 controls();
 combatPane();
