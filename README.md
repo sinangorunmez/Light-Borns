@@ -16,4 +16,4 @@ Adres: https://sinangorunmez.github.io/Light-Borns/
 
 ## Sürüm
 
-Kağıt V7.10 (SQL V6.90): Tempest Leap, savaş içi Concentration yönetimi ve Wave of Magma lav alanı (açılışta ve her sıra başında, Concentration sürdükçe). Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.
+Kağıt V7.18 (SQL V6.93): Call of the North, Blizzard ve Call of Flames süreğen alanları; Surround (kuşatma) bonusu; lobi tarzı büyü listesi; Fighter Berserk görseli; aranabilir yaratık listesi (×1–8 ekleme); büyülere özel sesler. Tek dosyalık (çevrimdışı) sürüm proje klasöründe ayrıca tutulur.
